@@ -62,7 +62,7 @@ export function Intro() {
         className="h-20 w-auto md:h-24"
         priority
       />
-      <p className="mono flex items-center gap-3 text-black/50">
+      <p className="mono flex items-center gap-3 text-ink-soft">
         <span className="rec-dot" />
         <span>{t.labels.tagline}</span>
       </p>

@@ -16,7 +16,7 @@ const base = process.env.SITE_BASE_PATH ?? "";
  * touching the routing prefix.
  */
 const siteUrl =
-  process.env.SITE_URL ?? "https://mohammedorax.github.io";
+  process.env.SITE_URL ?? "https://oraxrec.pages.dev";
 
 const nextConfig: NextConfig = {
   /**

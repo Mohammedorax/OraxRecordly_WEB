@@ -14,7 +14,7 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mohammedorax.github.io";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://oraxrec.pages.dev";
 
 /** Prefix a root-absolute public asset path with the deploy base path. */
 export function asset(path: string): string {

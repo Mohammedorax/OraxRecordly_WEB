@@ -23,7 +23,7 @@ function RecClock() {
 
   const p = (n: number) => String(n).padStart(2, "0");
   return (
-    <span className="mono hidden text-white md:block" dir="ltr">
+    <span className="mono hidden text-ink md:block" dir="ltr">
       {labels.labels.recIndicator} {p(Math.floor(t / 3600))}:{p(Math.floor(t / 60) % 60)}:
       {p(t % 60)}
     </span>
@@ -56,7 +56,7 @@ function ThemeToggle() {
       aria-label={label}
       title={label}
       data-cursor-label={dark ? t.header.lightCursor : t.header.darkCursor}
-      className="grid size-10 place-items-center text-white transition-transform duration-500 ease-editorial hover:scale-110"
+      className="grid size-10 place-items-center text-ink transition-transform duration-500 ease-editorial hover:scale-110"
     >
       {mounted ? (
         dark ? (
@@ -82,7 +82,7 @@ function LangToggle() {
       title={lang === "ar" ? t.header.toEnglish : t.header.toArabic}
       data-cursor-label={lang === "ar" ? t.header.langCursorEn : t.header.langCursorAr}
       className={cn(
-        "grid h-10 min-w-10 place-items-center rounded-full px-3 text-white",
+        "grid h-10 min-w-10 place-items-center rounded-full px-3 text-ink",
         "transition-transform duration-500 ease-editorial hover:scale-110"
       )}
     >
@@ -210,11 +210,11 @@ export function Header() {
 
         <div
           className={cn(
-            "header-bar pointer-events-none fixed end-0 top-0 z-50 mix-blend-difference",
+            "header-bar pointer-events-none fixed end-0 top-0 z-50",
             barsHidden && "is-hidden"
           )}
         >
-          <div className="pointer-events-auto flex items-center gap-4 px-6 py-6 md:gap-6 md:px-24">
+          <div className="pointer-events-auto m-3 flex items-center gap-1 rounded-full border border-border bg-paper px-2 shadow-sm md:m-5 md:gap-3 md:px-3">
             <RecClock />
             <ThemeToggle />
             <LangToggle />
@@ -225,7 +225,7 @@ export function Header() {
               aria-label={t.header.download}
               aria-keyshortcuts="D"
               data-cursor-label={t.header.downloadCursor}
-              className="hidden size-10 place-items-center text-white transition-transform duration-500 ease-editorial hover:scale-110 md:grid"
+              className="hidden size-10 place-items-center text-ink transition-transform duration-500 ease-editorial hover:scale-110 md:grid"
             >
               <Download className="size-5" strokeWidth={1.5} />
             </button>
@@ -236,7 +236,7 @@ export function Header() {
               aria-expanded={open}
               aria-keyshortcuts="M"
               onClick={() => setOpen((v) => !v)}
-              className="grid size-10 place-items-center text-white"
+              className="grid size-10 place-items-center text-ink"
             >
               <Plus
                 className={cn(

@@ -34,7 +34,7 @@ about it. `next.config.ts` reads two environment variables:
 | Variable | Example | Purpose |
 | --- | --- | --- |
 | `SITE_BASE_PATH` | `/OraxRecordly_WEB` | Subpath the site is served from. Leave unset or empty for a root / custom-domain deploy. |
-| `SITE_URL` | `https://mohammedorax.github.io` | Absolute origin used for canonical URLs, OG tags and JSON-LD. |
+| `SITE_URL` | `https://oraxrec.pages.dev` | Absolute origin used for canonical URLs, OG tags and JSON-LD. |
 
 ```bash
 # bash
@@ -52,4 +52,4 @@ Every push to `main` runs [`.github/workflows/deploy-pages.yml`](.github/workflo
 which builds the export with `SITE_BASE_PATH=/OraxRecordly_WEB` and publishes it to
 GitHub Pages:
 
-**https://mohammedorax.github.io/OraxRecordly_WEB/**
+**https://oraxrec.pages.dev/**
