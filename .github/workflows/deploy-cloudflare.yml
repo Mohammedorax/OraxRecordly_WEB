@@ -3,6 +3,10 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - scripts/verify-page.mjs
+      - scripts/measure-page.mjs
+      - .github/workflows/deploy-cloudflare.yml
   workflow_dispatch:
 
 permissions:

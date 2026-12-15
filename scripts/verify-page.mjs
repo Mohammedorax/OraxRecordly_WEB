@@ -58,8 +58,13 @@ expect("body is visible", state.bodyVisible);
 expect("hero headline rendered", state.hero.length > 0);
 
 // 2. Below-the-fold content is present (SSR, not client-only).
-const changelogHeading = await page.getByText("v1.13.4", { exact: false }).count();
-expect("changelog content is in the document", changelogHeading > 0);
+const version = await page.locator('script[type="application/ld+json"]').evaluateAll(
+	(nodes) => nodes.map((node) => JSON.parse(node.textContent))
+		.find((item) => item["@type"] === "SoftwareApplication")?.softwareVersion,
+);
+const changelogHeading = await page.locator("#changelog h3").first().textContent();
+expect("latest changelog entry matches the application metadata",
+	/^\d+\.\d+\.\d+$/.test(version) && changelogHeading.trim() === `v${version}`);
 await page.mouse.wheel(0, 6000);
 await page.waitForTimeout(700);
 const faqVisible = await page.locator("#faq, [id*='faq']").first().isVisible().catch(() => false);
