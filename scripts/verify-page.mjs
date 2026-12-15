@@ -75,9 +75,9 @@ expect("FAQ section becomes visible after scrolling", faqVisible);
 
 // 3. The deferred overlays mounted.
 await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-await page.waitForTimeout(800);
-const backToTop = await page.getByRole("button", { name: /أعلى|top/i }).count();
-expect("deferred back-to-top button mounted", backToTop > 0);
+const backToTop = page.getByRole("button", { name: /أعلى|top/i }).first();
+await backToTop.waitFor({ state: "visible", timeout: 10000 }).catch(() => {});
+expect("deferred back-to-top button mounted", await backToTop.isVisible());
 
 // 4. The download chooser opens and lists real packages.
 const downloadCta = page.getByRole("button", { name: /حمّل/ }).first();
