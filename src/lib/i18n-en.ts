@@ -6,7 +6,7 @@
  * English visitor downloads it in the background before the page is revealed.
  */
 
-import { TAG } from "./release";
+import { TAG, publishedDate } from "./release";
 
 import type { Dict } from "./i18n-ar";
 
@@ -233,8 +233,20 @@ export const en: Dict = {
     para: "Every release passes through here: what we added, what we improved, what we fixed — with its date and its name. Trust is not bought with ads; it is built one line atop another.",
     kinds: { new: "NEW", improve: "IMPROVED", fix: "FIXED" },
     releases: [
+      ...(TAG === "v1.18.0" && publishedDate ? [{
+          version: TAG,
+          date: publishedDate,
+          changes: [
+            { kind: "new", text: "Close the window to keep the app in the system tray. Restore it or quit from the icon, or change this behavior in Settings." },
+            { kind: "new", text: "Set a recording duration and split the saved video into shorter files while keeping the original." },
+            { kind: "new", text: "Duplicate the last saved project state while sharing the original media files." },
+            { kind: "improve", text: "Long clips can use lightweight preview segments generated on demand." },
+            { kind: "new", text: "Compare a paused frame with the original and adjust audio fades at both ends of a track." },
+            { kind: "new", text: "Queue export variants for a project and retry saving a finished file." },
+          ],
+        }] : []),
       {
-        version: TAG,
+        version: "v1.17.1",
         date: "2026.12.16",
         changes: [
           { kind: "fix", text: "If the selected window closes before recording starts, the request stops instead of capturing a different screen." },

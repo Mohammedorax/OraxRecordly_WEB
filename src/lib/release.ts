@@ -1,5 +1,8 @@
 import release from "./release.json";
 
+export const publishedDate = "publishedDate" in release && typeof release.publishedDate === "string"
+  ? release.publishedDate
+  : undefined;
 export const VERSION = release.version;
 export const TAG = `v${VERSION}`;
 export const RELEASES = "https://github.com/Mohammedorax/OraxRecordly/releases";
