@@ -235,6 +235,15 @@ export const en: Dict = {
     releases: [
       {
         version: TAG,
+        date: "2026.12.16",
+        changes: [
+          { kind: "fix", text: "If the selected window closes before recording starts, the request stops instead of capturing a different screen." },
+          { kind: "improve", text: "Smoother 4K previews and less temporary space required for short clips." },
+          { kind: "fix", text: "When a video encoder fails to start during export checks, the app tries the next available option." },
+        ],
+      },
+      {
+        version: "v1.17.0",
         date: "2026.12.15",
         changes: [
           { kind: "fix", text: "Opening or exporting an older project no longer rewrites it automatically." },
