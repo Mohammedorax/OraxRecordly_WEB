@@ -230,6 +230,16 @@ export const ar = {
     kinds: { new: "جديد", improve: "تحسين", fix: "إصلاح" },
     releases: [
       {
+        version: "v1.15.0",
+        date: "2026.12.15",
+        changes: [
+          { kind: "new", text: "تُكتب مقاطع التسجيل على القرص أثناء الالتقاط، ويحاول التطبيق استعادة التسجيل المنقطع عند فتحه مجددًا." },
+          { kind: "fix", text: "يحمي الحفظ التلقائي النسخة الاحتياطية إذا تلف المشروع أو استُبدل بآخر." },
+          { kind: "improve", text: "تحسّن أداء الخط الزمني وعرض الموجات الصوتية، وبقي زر التصدير ظاهرًا في النوافذ الصغيرة." },
+          { kind: "fix", text: "أُصلح فحص ملفات الوسائط على أجهزة Mac بمعالجات Apple Silicon." },
+        ],
+      },
+      {
         version: "v1.13.6",
         date: "2026.11.07",
         changes: [
@@ -325,7 +335,7 @@ export const ar = {
     allReleases: "كلُّ الإصداراتِ على جيت هاب ↗",
     choosePlatform: "اختر نظامك",
     packages: {
-      windowsInstaller: "المثبّت — التحديث التلقائي يعمل معه",
+      windowsInstaller: "مثبّت غير موقّع يدعم التحديث التلقائي",
       windowsPortable: "محمولة: تعمل من مجلد أو ذاكرة، بلا تثبيت",
       macArm64Dmg: "أبل سيليكون (M1 وما بعده) · غير موقّعة",
       macX64Dmg: "معالجات إنتل · غير موقّعة",
@@ -351,7 +361,7 @@ export const ar = {
       x64: "— معالجات إنتل (غير موقّع)",
     },
     toastTitle: "انطلقتْ رحلةُ التنزيل",
-    toastDesc: "جارٍ إحضارُ OraxRecordly v1.13.6 إلى {platform} — أهلاً بك في الحكاية.",
+    toastDesc: "جارٍ إحضارُ OraxRecordly v1.15.0 إلى {platform} — أهلاً بك في الحكاية.",
   },
 
   demo: {
@@ -379,7 +389,7 @@ export const ar = {
   },
 
   sticky: {
-    title: "OraxRecordly v1.13.6",
+    title: "OraxRecordly v1.15.0",
     sub: "مجانيٌّ — بلا علاماتٍ مائيّة",
   },
 

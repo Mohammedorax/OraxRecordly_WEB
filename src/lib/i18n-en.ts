@@ -232,6 +232,16 @@ export const en: Dict = {
     kinds: { new: "NEW", improve: "IMPROVED", fix: "FIXED" },
     releases: [
       {
+        version: "v1.15.0",
+        date: "2026.12.15",
+        changes: [
+          { kind: "new", text: "Recording chunks are written to disk during capture. On restart, the app tries to recover interrupted recordings." },
+          { kind: "fix", text: "Autosave protects the backup if the project is damaged or replaced." },
+          { kind: "improve", text: "Timeline editing and audio waveforms are faster. Export controls stay within reach in small windows." },
+          { kind: "fix", text: "Fixed media inspection on Apple Silicon Macs." },
+        ],
+      },
+      {
         version: "v1.13.6",
         date: "2026.11.07",
         changes: [
@@ -327,7 +337,7 @@ export const en: Dict = {
     allReleases: "All releases on GitHub ↗",
     choosePlatform: "Choose your system",
     packages: {
-      windowsInstaller: "The installer - automatic updates work with it",
+      windowsInstaller: "Unsigned installer with automatic updates",
       windowsPortable: "Portable: runs from a folder or a stick, nothing to install",
       macArm64Dmg: "Apple Silicon (M1 and later) · unsigned",
       macX64Dmg: "Intel Macs · unsigned",
@@ -353,7 +363,7 @@ export const en: Dict = {
       x64: "- Intel Macs (unsigned)",
     },
     toastTitle: "The download has launched",
-    toastDesc: "Bringing OraxRecordly v1.13.6 to {platform} — welcome to the story.",
+    toastDesc: "Bringing OraxRecordly v1.15.0 to {platform} — welcome to the story.",
   },
 
   demo: {
@@ -381,7 +391,7 @@ export const en: Dict = {
   },
 
   sticky: {
-    title: "OraxRecordly v1.13.6",
+    title: "OraxRecordly v1.15.0",
     sub: "Free — no watermarks",
   },
 

@@ -23,12 +23,11 @@ const JSON_LD = {
   "@type": "SoftwareApplication",
   name: "OraxRecordly",
   applicationCategory: "MultimediaApplication",
-  // The published release ships a Windows installer only — see
-  // https://github.com/Mohammedorax/OraxRecordly/releases
+  downloadUrl: "https://github.com/Mohammedorax/OraxRecordly/releases/tag/v1.15.0",
   operatingSystem: "Windows 10, Windows 11, macOS, Linux",
   description:
     "استوديو تسجيل الشاشة وتحرير الفيديو من أوراكس: التقط شاشتك بدقة 4K وستين إطاراً في الثانية، وحرّر بإيقاع خيالك، وشارك تحفتك بلا علامات مائية.",
-  softwareVersion: "1.13.6",
+  softwareVersion: "1.15.0",
   inLanguage: "ar",
   isAccessibleForFree: true,
   screenshot: absoluteUrl("/images/app/app-02.webp"),

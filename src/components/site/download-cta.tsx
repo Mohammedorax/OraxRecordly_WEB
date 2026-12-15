@@ -14,16 +14,8 @@ import { useToast } from "@/hooks/use-toast";
 import { useMagnetic } from "@/hooks/use-magnetic";
 import { cn } from "@/lib/utils";
 
-/**
- * Every download below is a real asset of the newest release. GitHub redirects
- * `…/releases/latest/download/<asset>` to that file and serves it as an
- * attachment, so each link is one click away from the bytes - there is no
- * intermediate page to search.
- */
-const ASSET_BASE = "https://github.com/Mohammedorax/OraxRecordly/releases/latest/download";
-
-/** The installer the auto-updater works with: the recommended Windows package. */
-const WINDOWS_INSTALLER = `${ASSET_BASE}/OraxRecordly-windows-x64.exe`;
+// Pin downloads to the version and package sizes shown on this page.
+const ASSET_BASE = "https://github.com/Mohammedorax/OraxRecordly/releases/download/v1.15.0";
 
 /** Secondary destination: every release, every platform. */
 const ALL_RELEASES = "https://github.com/Mohammedorax/OraxRecordly/releases";
@@ -72,13 +64,13 @@ const PLATFORM_OPTIONS: PlatformOption[] = [
       {
         label: "exe",
         asset: "OraxRecordly-windows-x64.exe",
-        size: "161.4 MB",
+        size: "172.2 MB",
         noteKey: "windowsInstaller",
       },
       {
         label: "zip",
         asset: "OraxRecordly-windows-x64.zip",
-        size: "209.6 MB",
+        size: "214.7 MB",
         noteKey: "windowsPortable",
       },
     ],
@@ -91,25 +83,25 @@ const PLATFORM_OPTIONS: PlatformOption[] = [
       {
         label: "arm64 dmg",
         asset: "OraxRecordly-macos-arm64-unsigned.dmg",
-        size: "159.8 MB",
+        size: "197.4 MB",
         noteKey: "macArm64Dmg",
       },
       {
         label: "x64 dmg",
         asset: "OraxRecordly-macos-x64-unsigned.dmg",
-        size: "163.2 MB",
+        size: "216.4 MB",
         noteKey: "macX64Dmg",
       },
       {
         label: "arm64 zip",
         asset: "OraxRecordly-macos-arm64-unsigned.zip",
-        size: "154.9 MB",
+        size: "191.1 MB",
         noteKey: "macArm64Zip",
       },
       {
         label: "x64 zip",
         asset: "OraxRecordly-macos-x64-unsigned.zip",
-        size: "158.4 MB",
+        size: "209.6 MB",
         noteKey: "macX64Zip",
       },
     ],
@@ -122,19 +114,19 @@ const PLATFORM_OPTIONS: PlatformOption[] = [
       {
         label: "AppImage",
         asset: "OraxRecordly-linux-x64.AppImage",
-        size: "177.5 MB",
+        size: "201.4 MB",
         noteKey: "linuxAppImage",
       },
       {
         label: "deb",
         asset: "OraxRecordly-linux-x64.deb",
-        size: "144.2 MB",
+        size: "163.1 MB",
         noteKey: "linuxDeb",
       },
       {
         label: "rpm",
         asset: "OraxRecordly-linux-x64.rpm",
-        size: "131.1 MB",
+        size: "147.0 MB",
         noteKey: "linuxRpm",
       },
     ],
@@ -248,7 +240,7 @@ export function DownloadCTA({
         <DialogContent className="rounded-3xl border-black/10 p-8 sm:max-w-md">
           <DialogHeader>
             <p className="mono text-mink-50" dir="ltr">
-              DOWNLOAD — v1.13.6
+              DOWNLOAD — v1.15.0
             </p>
             <DialogTitle className="mt-2 text-start font-display text-3xl font-medium">
               {t.download.title}
