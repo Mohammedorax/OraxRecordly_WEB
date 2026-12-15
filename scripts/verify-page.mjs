@@ -12,6 +12,9 @@
  * Any failed expectation or console error exits non-zero.
  */
 import { chromium } from "playwright";
+import { readFileSync } from "node:fs";
+
+const release = JSON.parse(readFileSync(new URL("../src/lib/release.json", import.meta.url), "utf8"));
 
 const url = process.argv[2] ?? "http://127.0.0.1:8123/OraxRecordly_WEB/";
 const browser = await chromium.launch();
@@ -82,18 +85,23 @@ await downloadCta.click();
 await page.waitForTimeout(400);
 const chooserOpen = await page.getByRole("dialog").isVisible().catch(() => false);
 expect("download chooser opens", chooserOpen);
-const packageRows = await page.getByRole("dialog").getByRole("link").count();
-expect("chooser lists real package links", packageRows >= 2);
-const linuxTab = page.getByRole("tab", { name: /Linux/i });
-await linuxTab.click();
-await page.waitForTimeout(200);
-const linuxRows = await page.getByRole("dialog").getByRole("link").allTextContents();
-expect(
-	"Linux tab shows AppImage, deb and rpm",
-	linuxRows.some((text) => text.includes("AppImage")) &&
-		linuxRows.some((text) => text.includes("deb")) &&
-		linuxRows.some((text) => text.includes("rpm")),
-);
+const dialog = page.getByRole("dialog");
+const base = `https://github.com/Mohammedorax/OraxRecordly/releases/download/v${release.version}`;
+expect("metadata matches the pinned version", version === release.version);
+expect("chooser links to the release checksums",
+	await dialog.getByRole("link", { name: "SHA-256" }).getAttribute("href") === `${base}/SHA256SUMS.txt`);
+for (const platform of ["Windows", "macOS", "Linux"]) {
+	await dialog.getByRole("tab", { name: platform }).click();
+	const links = dialog.locator("li a");
+	const expected = Object.entries(release.bytes)
+		.filter(([name]) => name.startsWith(`OraxRecordly-${platform.toLowerCase()}-`));
+	expect(`${platform} package count`, expected.length > 0 && await links.count() === expected.length);
+	for (const [name, size] of expected) {
+		const link = dialog.locator(`li a[href="${base}/${name}"]`);
+		expect(`${name} URL and size`, await link.count() === 1 &&
+			(await link.textContent()).includes(`${(size / 1_000_000).toFixed(1)} MB`));
+	}
+}
 await page.keyboard.press("Escape");
 await page.waitForTimeout(300);
 
@@ -122,6 +130,8 @@ const english = await page.evaluate(() => ({
 expect("switching to English sets lang/dir", english.lang === "en" && english.dir === "ltr");
 expect("English copy rendered", /record|screen|editor|timeline/i.test(english.text));
 expect("English title applied", /OraxRecordly/i.test(english.title));
+expect("English changelog matches the pinned version",
+	(await page.locator("#changelog h3").first().textContent()).trim() === `v${release.version}`);
 expect("body stays visible while the English chunk loads", english.visible);
 
 // 7. A reload with the stored language comes up in English, not Arabic.

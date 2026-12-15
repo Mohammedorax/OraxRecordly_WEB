@@ -1,5 +1,7 @@
 "use client";
 
+import { TAG } from "@/lib/release";
+
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
@@ -318,7 +320,7 @@ export function Header() {
             <Scramble text={t.labels.brandTagline} />
           </p>
           <p className="mono text-mink-50" dir="ltr">
-            v1.15.0 — 2026
+            {TAG} — 2026
           </p>
         </div>
       </nav>

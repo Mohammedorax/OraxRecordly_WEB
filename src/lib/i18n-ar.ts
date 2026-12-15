@@ -6,6 +6,8 @@
  * when a visitor actually asks for it (see i18n-provider.tsx).
  */
 
+import { TAG } from "./release";
+
 export type Lang = "ar" | "en";
 
 export const ar = {
@@ -230,6 +232,16 @@ export const ar = {
     kinds: { new: "جديد", improve: "تحسين", fix: "إصلاح" },
     releases: [
       {
+        version: TAG,
+        date: "2026.12.15",
+        changes: [
+          { kind: "fix", text: "يمكنك فتح مشاريعك القديمة وتصديرها دون أن يعيد التطبيق حفظها تلقائيًا لمجرد فتحها." },
+          { kind: "new", text: "تتكيّف جودة المعاينة مع أداء جهازك وتعود التفاصيل عند الإيقاف المؤقت. يمكنك أيضًا تثبيت الجودة يدويًا دون تغيير دقة التسجيل أو التصدير." },
+          { kind: "improve", text: "راجع التسجيلات المنقطعة واحفظ نسخة منها قبل اختيار ما تريد حذفه." },
+          { kind: "improve", text: "تظهر بطاقات المشاريع على دفعات لتخفيف الحمل عند فتح المكتبات الكبيرة." },
+        ],
+      },
+      {
         version: "v1.15.0",
         date: "2026.12.15",
         changes: [
@@ -361,7 +373,7 @@ export const ar = {
       x64: "— معالجات إنتل (غير موقّع)",
     },
     toastTitle: "انطلقتْ رحلةُ التنزيل",
-    toastDesc: "جارٍ إحضارُ OraxRecordly v1.15.0 إلى {platform} — أهلاً بك في الحكاية.",
+    toastDesc: `بدأ طلب تنزيل OraxRecordly ${TAG} لنظام {platform}.`,
   },
 
   demo: {
@@ -389,7 +401,7 @@ export const ar = {
   },
 
   sticky: {
-    title: "OraxRecordly v1.15.0",
+    title: `OraxRecordly ${TAG}`,
     sub: "مجانيٌّ — بلا علاماتٍ مائيّة",
   },
 

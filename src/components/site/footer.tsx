@@ -1,5 +1,7 @@
 "use client";
 
+import { TAG } from "@/lib/release";
+
 import Image from "next/image";
 import { ArrowUpLeft, ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState } from "react";
@@ -176,7 +178,7 @@ export function Footer() {
               </p>
             </Reveal>
             <Reveal delay={180} className="mt-6 flex flex-wrap gap-2">
-              {[t.labels.tagWindows, t.labels.tag64Bit, "AGPL-3.0", "v1.15.0"].map((tag) => (
+              {[t.labels.tagWindows, t.labels.tag64Bit, "AGPL-3.0", TAG].map((tag) => (
                 <span
                   key={tag}
                   dir="ltr"

@@ -6,6 +6,8 @@
  * English visitor downloads it in the background before the page is revealed.
  */
 
+import { TAG } from "./release";
+
 import type { Dict } from "./i18n-ar";
 
 export const en: Dict = {
@@ -232,6 +234,16 @@ export const en: Dict = {
     kinds: { new: "NEW", improve: "IMPROVED", fix: "FIXED" },
     releases: [
       {
+        version: TAG,
+        date: "2026.12.15",
+        changes: [
+          { kind: "fix", text: "Opening or exporting an older project no longer rewrites it automatically." },
+          { kind: "new", text: "Preview quality adapts to your device and restores detail on pause. You can also choose a fixed quality without changing recording or export resolution." },
+          { kind: "improve", text: "Review interrupted recordings and save a copy before deciding what to delete." },
+          { kind: "improve", text: "Project cards load in batches to reduce the work needed to open large libraries." },
+        ],
+      },
+      {
         version: "v1.15.0",
         date: "2026.12.15",
         changes: [
@@ -363,7 +375,7 @@ export const en: Dict = {
       x64: "- Intel Macs (unsigned)",
     },
     toastTitle: "The download has launched",
-    toastDesc: "Bringing OraxRecordly v1.15.0 to {platform} — welcome to the story.",
+    toastDesc: `Requested OraxRecordly ${TAG} for {platform}.`,
   },
 
   demo: {
@@ -391,7 +403,7 @@ export const en: Dict = {
   },
 
   sticky: {
-    title: "OraxRecordly v1.15.0",
+    title: `OraxRecordly ${TAG}`,
     sub: "Free — no watermarks",
   },
 

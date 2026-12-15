@@ -1,0 +1,14 @@
+{
+  "version": "1.17.0",
+  "bytes": {
+    "OraxRecordly-windows-x64.exe": 172078123,
+    "OraxRecordly-windows-x64.zip": 214560803,
+    "OraxRecordly-macos-arm64-unsigned.dmg": 197204676,
+    "OraxRecordly-macos-x64-unsigned.dmg": 216128073,
+    "OraxRecordly-macos-arm64-unsigned.zip": 190948060,
+    "OraxRecordly-macos-x64-unsigned.zip": 209400198,
+    "OraxRecordly-linux-x64.AppImage": 201218817,
+    "OraxRecordly-linux-x64.deb": 162991732,
+    "OraxRecordly-linux-x64.rpm": 146915774
+  }
+}

@@ -1,3 +1,4 @@
+import { RELEASES, TAG, VERSION } from "@/lib/release";
 import { Cursor } from "@/components/site/cursor";
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
@@ -23,11 +24,11 @@ const JSON_LD = {
   "@type": "SoftwareApplication",
   name: "OraxRecordly",
   applicationCategory: "MultimediaApplication",
-  downloadUrl: "https://github.com/Mohammedorax/OraxRecordly/releases/tag/v1.15.0",
+  downloadUrl: `${RELEASES}/tag/${TAG}`,
   operatingSystem: "Windows 10, Windows 11, macOS, Linux",
   description:
     "استوديو تسجيل الشاشة وتحرير الفيديو من أوراكس: التقط شاشتك بدقة 4K وستين إطاراً في الثانية، وحرّر بإيقاع خيالك، وشارك تحفتك بلا علامات مائية.",
-  softwareVersion: "1.15.0",
+  softwareVersion: VERSION,
   inLanguage: "ar",
   isAccessibleForFree: true,
   screenshot: absoluteUrl("/images/app/app-02.webp"),

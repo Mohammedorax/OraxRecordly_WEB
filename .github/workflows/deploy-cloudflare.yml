@@ -34,7 +34,19 @@ jobs:
         env:
           SITE_URL: https://oraxrec.pages.dev
         run: npm run build
+      - name: Check deployment credentials
+        id: credentials
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Build only. No Cloudflare token configured. Deploy the verified export directly to oraxrec."
+            echo "Cloudflare deployment skipped. This run verified the build only." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Deploy to oraxrec.pages.dev
+        if: steps.credentials.outputs.available == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

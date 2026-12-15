@@ -1,5 +1,7 @@
 "use client";
 
+import { DOWNLOADS, RELEASES, TAG, packageSize, type Asset } from "@/lib/release";
+
 import { useEffect, useState } from "react";
 import { ArrowUpLeft, ArrowUpRight, Check, Download, Laptop, Monitor, Terminal } from "lucide-react";
 import {
@@ -13,12 +15,6 @@ import { useI18n } from "./i18n-provider";
 import { useToast } from "@/hooks/use-toast";
 import { useMagnetic } from "@/hooks/use-magnetic";
 import { cn } from "@/lib/utils";
-
-// Pin downloads to the version and package sizes shown on this page.
-const ASSET_BASE = "https://github.com/Mohammedorax/OraxRecordly/releases/download/v1.15.0";
-
-/** Secondary destination: every release, every platform. */
-const ALL_RELEASES = "https://github.com/Mohammedorax/OraxRecordly/releases";
 
 type PlatformKey = "Windows" | "macOS" | "Linux";
 type PackageNoteKey =
@@ -36,9 +32,7 @@ interface PackageOption {
   /** Shown on the row in mono: the file you are about to get. */
   label: string;
   /** The real asset name, appended to the release download base. */
-  asset: string;
-  /** Real Content-Length, in the decimal megabytes users see elsewhere. */
-  size: string;
+  asset: Asset;
   noteKey: PackageNoteKey;
 }
 
@@ -64,13 +58,11 @@ const PLATFORM_OPTIONS: PlatformOption[] = [
       {
         label: "exe",
         asset: "OraxRecordly-windows-x64.exe",
-        size: "172.2 MB",
         noteKey: "windowsInstaller",
       },
       {
         label: "zip",
         asset: "OraxRecordly-windows-x64.zip",
-        size: "214.7 MB",
         noteKey: "windowsPortable",
       },
     ],
@@ -83,25 +75,21 @@ const PLATFORM_OPTIONS: PlatformOption[] = [
       {
         label: "arm64 dmg",
         asset: "OraxRecordly-macos-arm64-unsigned.dmg",
-        size: "197.4 MB",
         noteKey: "macArm64Dmg",
       },
       {
         label: "x64 dmg",
         asset: "OraxRecordly-macos-x64-unsigned.dmg",
-        size: "216.4 MB",
         noteKey: "macX64Dmg",
       },
       {
         label: "arm64 zip",
         asset: "OraxRecordly-macos-arm64-unsigned.zip",
-        size: "191.1 MB",
         noteKey: "macArm64Zip",
       },
       {
         label: "x64 zip",
         asset: "OraxRecordly-macos-x64-unsigned.zip",
-        size: "209.6 MB",
         noteKey: "macX64Zip",
       },
     ],
@@ -114,19 +102,16 @@ const PLATFORM_OPTIONS: PlatformOption[] = [
       {
         label: "AppImage",
         asset: "OraxRecordly-linux-x64.AppImage",
-        size: "201.4 MB",
         noteKey: "linuxAppImage",
       },
       {
         label: "deb",
         asset: "OraxRecordly-linux-x64.deb",
-        size: "163.1 MB",
         noteKey: "linuxDeb",
       },
       {
         label: "rpm",
         asset: "OraxRecordly-linux-x64.rpm",
-        size: "147.0 MB",
         noteKey: "linuxRpm",
       },
     ],
@@ -228,7 +213,7 @@ export function DownloadCTA({
       {showReleases && (
         <div className="mt-4">
           <a
-            href={ALL_RELEASES}
+            href={RELEASES}
             className="mono inline-flex items-center gap-2 text-sm text-mink-50 underline decoration-mink-35 underline-offset-4 transition-colors duration-500 ease-editorial hover:text-orax-blue hover:decoration-orax-blue"
           >
             {t.download.allReleases}
@@ -237,10 +222,10 @@ export function DownloadCTA({
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="rounded-3xl border-black/10 p-8 sm:max-w-md">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl border-black/10 p-4 sm:max-w-md sm:p-8">
           <DialogHeader>
             <p className="mono text-mink-50" dir="ltr">
-              DOWNLOAD — v1.15.0
+              DOWNLOAD — {TAG}
             </p>
             <DialogTitle className="mt-2 text-start font-display text-3xl font-medium">
               {t.download.title}
@@ -270,13 +255,13 @@ export function DownloadCTA({
                   aria-selected={active}
                   onClick={() => setPlatform(option.key)}
                   className={cn(
-                    "mono flex flex-1 items-center justify-center gap-2 rounded-full px-3 py-2 text-xs transition-colors duration-500 ease-editorial",
+                    "mono flex flex-1 items-center justify-center gap-2 rounded-full px-1 py-2 text-xs transition-colors duration-500 ease-editorial sm:px-3",
                     active
                       ? "bg-orax-blue text-white"
                       : "text-ink-soft hover:text-orax-blue",
                   )}
                 >
-                  <option.icon className="size-4" strokeWidth={1.5} />
+                  <option.icon className="hidden size-4 min-[390px]:block" strokeWidth={1.5} />
                   {option.key}
                 </button>
               );
@@ -291,7 +276,7 @@ export function DownloadCTA({
             {selected.packages.map((pkg) => (
               <li key={pkg.asset}>
                 <a
-                  href={`${ASSET_BASE}/${pkg.asset}`}
+                  href={`${DOWNLOADS}/${pkg.asset}`}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => {
@@ -313,7 +298,7 @@ export function DownloadCTA({
                       className="mono whitespace-nowrap text-mink-50 group-hover:text-white/60"
                       dir="ltr"
                     >
-                      {pkg.size}
+                      {packageSize(pkg.asset)}
                     </span>
                     <DirArrow
                       className="size-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -330,9 +315,16 @@ export function DownloadCTA({
             {t.download.licenseNote}
           </p>
 
-          <p className="mt-4 text-center">
+          <p className="mt-4 flex flex-wrap justify-center gap-4 text-center">
             <a
-              href={ALL_RELEASES}
+              href={`${DOWNLOADS}/SHA256SUMS.txt`}
+              dir="ltr"
+              className="mono text-sm text-mink-50 underline decoration-mink-35 underline-offset-4 hover:text-orax-blue"
+            >
+              SHA-256
+            </a>
+            <a
+              href={RELEASES}
               className="mono text-sm text-mink-50 underline decoration-mink-35 underline-offset-4 transition-colors duration-500 ease-editorial hover:text-orax-blue hover:decoration-orax-blue"
             >
               {t.download.allReleases}
