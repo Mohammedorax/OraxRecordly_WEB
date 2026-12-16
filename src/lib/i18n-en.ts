@@ -243,6 +243,8 @@ export const en: Dict = {
             { kind: "improve", text: "Long clips can use lightweight preview segments generated on demand." },
             { kind: "new", text: "Compare a paused frame with the original and adjust audio fades at both ends of a track." },
             { kind: "new", text: "Queue export variants for a project and retry saving a finished file." },
+            { kind: "new", text: "Recover queued settings when reopening a saved project. Choose a destination and manually restart rendering from the beginning." },
+            { kind: "improve", text: "Simple clips can play directly from a lightweight preview. Auto mode restores original detail on pause." },
           ],
         }] : []),
       {
