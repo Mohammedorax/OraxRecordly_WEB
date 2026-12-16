@@ -245,6 +245,7 @@ export const en: Dict = {
             { kind: "new", text: "Queue export variants for a project and retry saving a finished file." },
             { kind: "new", text: "Recover queued settings when reopening a saved project. Choose a destination and manually restart rendering from the beginning." },
             { kind: "improve", text: "Simple clips can play directly from a lightweight preview. Auto mode restores original detail on pause." },
+            { kind: "fix", text: "Improved startup for fallback recording with audio on Windows. Prefer native capture to reduce frame gaps under heavy load." },
           ],
         }] : []),
       {

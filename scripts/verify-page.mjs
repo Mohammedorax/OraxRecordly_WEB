@@ -67,7 +67,10 @@ const version = await page.locator('script[type="application/ld+json"]').evaluat
 );
 const changelogHeading = await page.locator("#changelog h3").first().textContent();
 expect("latest changelog entry matches the application metadata",
-	/^\d+\.\d+\.\d+$/.test(version) && changelogHeading.trim() === `v${version}`);
+	version === release.version && changelogHeading.trim() === `v${version}`);
+const latestDate = () => page.locator("#changelog h3 + span").first().textContent();
+expect("Arabic release date matches the download manifest",
+	Boolean(release.publishedDate) && (await latestDate()).trim() === release.publishedDate);
 await page.mouse.wheel(0, 6000);
 await page.waitForTimeout(700);
 const faqVisible = await page.locator("#faq, [id*='faq']").first().isVisible().catch(() => false);
@@ -132,6 +135,8 @@ expect("English copy rendered", /record|screen|editor|timeline/i.test(english.te
 expect("English title applied", /OraxRecordly/i.test(english.title));
 expect("English changelog matches the pinned version",
 	(await page.locator("#changelog h3").first().textContent()).trim() === `v${release.version}`);
+expect("English release date matches the download manifest",
+	(await latestDate()).trim() === release.publishedDate);
 expect("body stays visible while the English chunk loads", english.visible);
 
 // 7. A reload with the stored language comes up in English, not Arabic.
