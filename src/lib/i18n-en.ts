@@ -233,21 +233,33 @@ export const en: Dict = {
     para: "Every release passes through here: what we added, what we improved, what we fixed — with its date and its name. Trust is not bought with ads; it is built one line atop another.",
     kinds: { new: "NEW", improve: "IMPROVED", fix: "FIXED" },
     releases: [
-      ...(TAG === "v1.18.0" && publishedDate ? [{
+      ...(TAG === "v1.18.1" && publishedDate ? [{
           version: TAG,
           date: publishedDate,
           changes: [
-            { kind: "new", text: "Close the window to keep the app in the system tray. Restore it or quit from the icon, or change this behavior in Settings." },
-            { kind: "new", text: "Set a recording duration and split the saved video into shorter files while keeping the original." },
-            { kind: "new", text: "Duplicate the last saved project state while sharing the original media files." },
-            { kind: "improve", text: "Long clips can use lightweight preview segments generated on demand." },
-            { kind: "new", text: "Compare a paused frame with the original and adjust audio fades at both ends of a track." },
-            { kind: "new", text: "Queue export variants for a project and retry saving a finished file." },
-            { kind: "new", text: "Recover queued settings when reopening a saved project. Choose a destination and manually restart rendering from the beginning." },
-            { kind: "improve", text: "Simple clips can play directly from a lightweight preview. Auto mode restores original detail on pause." },
-            { kind: "fix", text: "Improved startup for fallback recording with audio on Windows. Prefer native capture to reduce frame gaps under heavy load." },
+            { kind: "new", text: "Retrying an interrupted CPU export can reuse verified MP4 segments for supported fixed layouts." },
+            { kind: "fix", text: "Starting a recording pauses playback and audio in the editor." },
+            { kind: "fix", text: "The modern exporter excludes the clip label when detecting black frames. One Windows test produced dark footage, so review exports with labels before sharing." },
+            { kind: "improve", text: "Lightweight previews use 30-second segments and prepare the next segment during playback. Pausing returns to the original at the same position." },
+            { kind: "improve", text: "Waveforms for supported large files are read in batches to reduce memory use." },
+            { kind: "fix", text: "Improved dropped-frame reporting for silent recordings. Under heavy load, 4K previews can slow down and fallback recordings may have frame gaps." },
           ],
         }] : []),
+      {
+        version: "v1.18.0",
+        date: "2026.12.16",
+        changes: [
+          { kind: "new", text: "Close the window to keep the app in the system tray. Restore it or quit from the icon, or change this behavior in Settings." },
+          { kind: "new", text: "Set a recording duration and split the saved video into shorter files while keeping the original." },
+          { kind: "new", text: "Duplicate the last saved project state while sharing the original media files." },
+          { kind: "improve", text: "Long clips can use lightweight preview segments generated on demand." },
+          { kind: "new", text: "Compare a paused frame with the original and adjust audio fades at both ends of a track." },
+          { kind: "new", text: "Queue export variants for a project and retry saving a finished file." },
+          { kind: "new", text: "Recover queued settings when reopening a saved project. Choose a destination and manually restart rendering from the beginning." },
+          { kind: "improve", text: "Simple clips can play directly from a lightweight preview. Auto mode restores original detail on pause." },
+          { kind: "fix", text: "Improved startup for fallback recording with audio on Windows. Prefer native capture to reduce frame gaps under heavy load." },
+        ],
+      },
       {
         version: "v1.17.1",
         date: "2026.12.16",

@@ -1,15 +1,15 @@
 {
-  "version": "1.18.0",
+  "version": "1.18.1",
   "publishedDate": "2026.12.16",
   "bytes": {
-    "OraxRecordly-windows-x64.exe": 172092313,
-    "OraxRecordly-windows-x64.zip": 214575940,
-    "OraxRecordly-macos-arm64-unsigned.dmg": 197211134,
-    "OraxRecordly-macos-x64-unsigned.dmg": 216141184,
-    "OraxRecordly-macos-arm64-unsigned.zip": 190963585,
-    "OraxRecordly-macos-x64-unsigned.zip": 209415698,
-    "OraxRecordly-linux-x64.AppImage": 201239457,
-    "OraxRecordly-linux-x64.deb": 162984000,
-    "OraxRecordly-linux-x64.rpm": 146941386
+    "OraxRecordly-windows-x64.exe": 172160998,
+    "OraxRecordly-windows-x64.zip": 214662935,
+    "OraxRecordly-macos-arm64-unsigned.dmg": 197347531,
+    "OraxRecordly-macos-x64-unsigned.dmg": 216298351,
+    "OraxRecordly-macos-arm64-unsigned.zip": 191050255,
+    "OraxRecordly-macos-x64-unsigned.zip": 209502373,
+    "OraxRecordly-linux-x64.AppImage": 201374794,
+    "OraxRecordly-linux-x64.deb": 163310276,
+    "OraxRecordly-linux-x64.rpm": 147036574
   }
 }
