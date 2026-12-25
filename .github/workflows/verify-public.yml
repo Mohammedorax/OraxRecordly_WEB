@@ -1,0 +1,26 @@
+name: Verify public downloads on both websites
+on:
+  push:
+    branches: ['codex/verify-site-1182']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node scripts/sync-release.mjs --check
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npx playwright install --with-deps chromium
+      - name: GitHub Pages download links
+        run: node scripts/verify-page.mjs https://mohammedorax.github.io/OraxRecordly_WEB/
+      - name: Cloudflare download links
+        if: success() || failure()
+        run: node scripts/verify-page.mjs https://oraxrec.pages.dev/
