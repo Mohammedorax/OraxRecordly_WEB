@@ -233,18 +233,27 @@ export const en: Dict = {
     para: "Every release passes through here: what we added, what we improved, what we fixed — with its date and its name. Trust is not bought with ads; it is built one line atop another.",
     kinds: { new: "NEW", improve: "IMPROVED", fix: "FIXED" },
     releases: [
-      ...(TAG === "v1.18.1" && publishedDate ? [{
+      ...(TAG === "v1.18.2" && publishedDate ? [{
           version: TAG,
           date: publishedDate,
           changes: [
-            { kind: "new", text: "Retrying an interrupted CPU export can reuse verified MP4 segments for supported fixed layouts." },
-            { kind: "fix", text: "Starting a recording pauses playback and audio in the editor." },
-            { kind: "fix", text: "The modern exporter excludes the clip label when detecting black frames. One Windows test produced dark footage, so review exports with labels before sharing." },
-            { kind: "improve", text: "Lightweight previews use 30-second segments and prepare the next segment during playback. Pausing returns to the original at the same position." },
-            { kind: "improve", text: "Waveforms for supported large files are read in batches to reduce memory use." },
-            { kind: "fix", text: "Improved dropped-frame reporting for silent recordings. Under heavy load, 4K previews can slow down and fallback recordings may have frame gaps." },
+            { kind: "improve", text: "Recording adjusts to heavy workloads to reduce frame drops." },
+            { kind: "improve", text: "The editor switches to a lighter preview when playback slows." },
+            { kind: "fix", text: "The exporter retries blank frames in clips with labels." },
           ],
         }] : []),
+      {
+        version: "v1.18.1",
+        date: "2026.12.16",
+        changes: [
+          { kind: "new", text: "Retrying an interrupted CPU export can reuse verified MP4 segments for supported fixed layouts." },
+          { kind: "fix", text: "Starting a recording pauses playback and audio in the editor." },
+          { kind: "fix", text: "The modern exporter excludes the clip label when detecting black frames. One Windows test produced dark footage, so review exports with labels before sharing." },
+          { kind: "improve", text: "Lightweight previews use 30-second segments and prepare the next segment during playback. Pausing returns to the original at the same position." },
+          { kind: "improve", text: "Waveforms for supported large files are read in batches to reduce memory use." },
+          { kind: "fix", text: "Improved dropped-frame reporting for silent recordings. Under heavy load, 4K previews can slow down and fallback recordings may have frame gaps." },
+          ],
+      },
       {
         version: "v1.18.0",
         date: "2026.12.16",
