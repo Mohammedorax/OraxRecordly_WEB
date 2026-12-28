@@ -233,15 +233,32 @@ export const en: Dict = {
     para: "Every release passes through here: what we added, what we improved, what we fixed — with its date and its name. Trust is not bought with ads; it is built one line atop another.",
     kinds: { new: "NEW", improve: "IMPROVED", fix: "FIXED" },
     releases: [
-      ...(TAG === "v1.18.2" && publishedDate ? [{
-          version: TAG,
-          date: publishedDate,
-          changes: [
-            { kind: "improve", text: "Recording adjusts to heavy workloads to reduce frame drops." },
-            { kind: "improve", text: "The editor switches to a lighter preview when playback slows." },
-            { kind: "fix", text: "The exporter retries blank frames in clips with labels." },
-          ],
-        }] : []),
+      ...(TAG === "v1.18.5" && publishedDate ? [{
+        version: TAG,
+        date: publishedDate,
+        changes: [
+          { kind: "improve", text: "On Windows, the editor monitors video decoder load and adjusts export pacing while multiple 4K clips play." },
+          { kind: "improve", text: "Supported hardware encoders adapt the bitrate to scene detail." },
+          { kind: "fix", text: "If hardware encoding stalls, the editor can retry on the CPU. This may take longer." },
+        ],
+      }] : []),
+      {
+        version: "v1.18.4",
+        date: "2026.12.28",
+        changes: [
+          { kind: "improve", text: "On Windows, export priority adjusts to preview load." },
+          { kind: "fix", text: "Preview can recover from a stall while keeping the playhead position and playback speed." },
+        ],
+      },
+      {
+        version: "v1.18.2",
+        date: "2026.12.25",
+        changes: [
+          { kind: "improve", text: "Recording adjusts to heavy workloads to reduce frame drops." },
+          { kind: "improve", text: "The editor switches to a lighter preview when playback slows." },
+          { kind: "fix", text: "The exporter retries blank frames in clips with labels." },
+        ],
+      },
       {
         version: "v1.18.1",
         date: "2026.12.16",
