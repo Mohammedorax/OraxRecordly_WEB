@@ -233,16 +233,24 @@ export const en: Dict = {
     para: "Every release passes through here: what we added, what we improved, what we fixed — with its date and its name. Trust is not bought with ads; it is built one line atop another.",
     kinds: { new: "NEW", improve: "IMPROVED", fix: "FIXED" },
     releases: [
-      ...(TAG === "v2.1.1" && publishedDate ? [{
+      ...(TAG === "v2.1.2" && publishedDate ? [{
         version: TAG,
         date: publishedDate,
+        changes: [
+          { kind: "fix", text: "On Windows, the recording bar now stays compact if the transparent overlay fails to render." },
+          { kind: "fix", text: "The visible area expands for the source, audio, timer and screenshot menus and returns to the bar when you close them." },
+        ],
+      }] : []),
+      {
+        version: "v2.1.1",
+        date: "2026.12.29",
         changes: [
           { kind: "new", text: "Choose from 47 additional caption styles and optional local transcription with Parakeet v3. Use Whisper for Arabic." },
           { kind: "new", text: "Pixelate sensitive regions and customize mouse button effects." },
           { kind: "improve", text: "4K playback takes priority over thumbnail generation. Thumbnail processing resumes when you pause." },
           { kind: "new", text: "Open export with Ctrl+E on Windows and Linux or Cmd+E on macOS." },
         ],
-      }] : []),
+      },
       {
         version: "v1.18.5",
         date: "2026.12.29",
